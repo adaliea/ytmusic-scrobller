@@ -53,13 +53,7 @@ def setup_lastfm():
     print()
     input("Press Enter after you've authorized the application...")
 
-    session_key = skg.get_web_auth_session_key(auth_url)
-
-    # Verify it works
-    network = pylast.LastFMNetwork(
-        api_key=api_key, api_secret=api_secret, session_key=session_key
-    )
-    username = network.get_authenticated_user().get_name()
+    session_key, username = skg.get_web_auth_session_key_username(auth_url)
     print(f"Authenticated as: {username}")
 
     poll_interval = input("Poll interval in seconds [300]: ").strip() or "300"
